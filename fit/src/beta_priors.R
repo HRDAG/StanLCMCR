@@ -3,9 +3,37 @@ library(pacman)
 pacman::p_load(
   "here",
   "transport", # for Wasserstein distance
-  "distr", # for inverse digamma function, igamma
-  "rriskDistributions" # for fitting gamma quantiles, get.gamma.par
+  "distr" # for inverse digamma function, igamma
 )
+
+fit_gamma_quantiles <- function(p, q, tol = 1e-12) {
+  # Exact replacement for rriskDistributions::get.gamma.par() with two quantiles.
+  # Finds (shape, rate) such that qgamma(p, shape, rate) == q.
+  #
+  # The ratio q[2] / q[1] depends only on shape (rate is a pure scale), and it
+  # decreases monotonically in shape, so we solve a 1-D root-finding problem
+  # for log(shape), then recover rate from the scale.
+  stopifnot(length(p) == 2, length(q) == 2,
+            all(p > 0 & p < 1), all(q > 0))
+  o <- order(p); p <- p[o]; q <- q[o]
+  if (!(p[2] > p[1] && q[2] > q[1])) {
+    stop("Need two distinct probabilities with increasing quantiles.")
+  }
+
+  target <- log(q[2]) - log(q[1])
+  f <- function(log_shape) {
+    s <- exp(log_shape)
+    log(qgamma(p[2], shape = s)) - log(qgamma(p[1], shape = s)) - target
+  }
+
+  root <- uniroot(f, interval = c(-3, 16), extendInt = "downX",
+                  tol = tol, maxiter = 10000)
+  shape <- exp(root$root)
+  # qgamma(p, shape, rate) = qgamma(p, shape, 1) / rate
+  rate <- exp(mean(log(qgamma(p, shape = shape)) - log(q)))
+
+  c(shape = shape, rate = rate)
+}
 
 idigamma_appx <- function(x) {
   1/log(1 + exp(-x))
@@ -71,7 +99,7 @@ beta_params_from_expansion_factor_quantiles <- function(p_lower, p_upper, q_lowe
   gamma_upper <- log(q_lower) - log(q_lower - 1)
   gamma_lower <- log(q_upper) - log(q_upper - 1)
   
-  gamma_params_from_quantiles <- get.gamma.par(c(p_lower, p_upper), c(gamma_lower, gamma_upper), show.output=FALSE, plot=FALSE, tol=0.000001)
+  gamma_params_from_quantiles <- fit_gamma_quantiles(c(p_lower, p_upper), c(gamma_lower, gamma_upper))
   gamma_alpha_from_quantiles <- gamma_params_from_quantiles[["shape"]]
   gamma_beta_from_quantiles <- gamma_params_from_quantiles[["rate"]]
   recovered <- gamma_params_to_beta_products(gamma_alpha_from_quantiles, gamma_beta_from_quantiles, J)
