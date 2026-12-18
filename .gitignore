@@ -8,3 +8,8 @@ output/
 scratch/
 fit/logs
 opt/
+
+# macOS copy artifacts and local archives
+._*
+*.tar.gz
+.Rproj.user/
