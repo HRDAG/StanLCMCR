@@ -93,6 +93,65 @@ datasets:
 #    name: wide_growing_independent-25
 #    ground_truth: 2000
   - 
+    name: substrata_independent_J4
+    ground_truth: 2000
+  - 
+    name: substrata_independent_J4-2-1
+    family: substrata-independent-J4-2
+    ground_truth: 1000
+  - 
+    name: substrata_independent_J4-2-2
+    family: substrata-independent-J4-2
+    ground_truth: 1000
+  - 
+    name: substrata_independent_J4-3-1
+    family: substrata-independent-J4-3
+    ground_truth: 666
+  - 
+    name: substrata_independent_J4-3-2
+    family: substrata-independent-J4-3
+    ground_truth: 666
+  - 
+    name: substrata_independent_J4-3-3
+    family: substrata-independent-J4-3
+    ground_truth: 666
+  - 
+    name: substrata_independent_J4-4-1
+    family: substrata-independent-J4-4
+    ground_truth: 500
+  - 
+    name: substrata_independent_J4-4-2
+    family: substrata-independent-J4-4
+    ground_truth: 500
+  - 
+    name: substrata_independent_J4-4-3
+    family: substrata-independent-J4-4
+    ground_truth: 500
+  - 
+    name: substrata_independent_J4-4-4
+    family: substrata-independent-J4-4
+    ground_truth: 500
+  - 
+    name: substrata_independent_J4-5-1
+    family: substrata-independent-J4-5
+    ground_truth: 400
+  - 
+    name: substrata_independent_J4-5-2
+    family: substrata-independent-J4-5
+    ground_truth: 400
+  - 
+    name: substrata_independent_J4-5-3
+    family: substrata-independent-J4-5
+    ground_truth: 400
+  - 
+    name: substrata_independent_J4-5-4
+    family: substrata-independent-J4-5
+    ground_truth: 400
+  - 
+    name: substrata_independent_J4-5-5
+    family: substrata-independent-J4-5
+    ground_truth: 400
+  - 
     name: substrata_independent
     ground_truth: 2000
   - 
