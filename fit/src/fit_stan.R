@@ -64,7 +64,7 @@ if (length(alphas) > 0) {
 
         fitted_model <- fit_stan(alpha_sweep_model, df,
                                  K=fit_params$settings$K,
-                                 num_iter=fit_params$settings$num_iter,
+                                 num_iter=fit_params$settings$n_iters,
                                  seed=fit_params$seed,
                                  chains=fit_params$settings$chains,
                                  warmup=fit_params$settings$warmup,
