@@ -9,7 +9,7 @@ fit_R <- function(data, a_alpha=0.25, b_alpha=0.25, seed=1, buffer_size = 10000,
     data.factor <- data.frame(lapply(data, factor)) |> 
         select_if(function(col) length(levels(col)) > 1)
 
-    J <- ncol(data)
+    J <- ncol(data.factor)
 
     if (!is.null(upper) && !is.null(lower)) {
       recovered <- beta_params_from_expansion_factor_quantiles(0.025, 0.975, lower, upper, J, detailed=FALSE)
