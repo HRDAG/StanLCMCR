@@ -349,6 +349,114 @@ datasets:
   - name: CO_superstrata_g18-g19
   - name: CO_superstrata_g20-24
   -
+    name: CO_superstrata_s1a
+    models: [LCMCR_4_5]
+  -
+    name: CO_superstrata_s1b
+    models: [LCMCR_4_5]
+  -
+    name: CO_superstrata_s2a
+    models: [LCMCR_4_5]
+  -
+    name: CO_superstrata_s2b
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_1
+    family: CO_strata_s1a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_2
+    family: CO_strata_s1a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_3
+    family: CO_strata_s1a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_4
+    family: CO_strata_s1a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_5
+    family: CO_strata_s1a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_6
+    family: CO_strata_s1a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_7
+    family: CO_strata_s1b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_8
+    family: CO_strata_s1b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_9
+    family: CO_strata_s1b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_10
+    family: CO_strata_s1b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_11
+    family: CO_strata_s1b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s1_12
+    family: CO_strata_s1b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_1
+    family: CO_strata_s2a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_2
+    family: CO_strata_s2a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_3
+    family: CO_strata_s2a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_4
+    family: CO_strata_s2a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_5
+    family: CO_strata_s2a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_6
+    family: CO_strata_s2a-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_7
+    family: CO_strata_s2b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_8
+    family: CO_strata_s2b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_9
+    family: CO_strata_s2b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_10
+    family: CO_strata_s2b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_11
+    family: CO_strata_s2b-combined
+    models: [LCMCR_4_5]
+  -
+    name: CO_strata_s2_12
+    family: CO_strata_s2b-combined
+    models: [LCMCR_4_5]
+  -
     name: CO_strata_g21_00
     family: CO_strata-g21-combined
   -
