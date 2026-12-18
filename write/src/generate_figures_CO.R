@@ -49,22 +49,31 @@ View(summaries_all)
 # s1a, s1b, s2a, and s2b (our custom strata)
 ###############################################
 
-summaries_co %>%
+df_plot <- summaries_co %>%
   filter(Dataset %in% c("CO_strata_s1a-combined", "CO_strata_s1b-combined", "CO_strata_s2a-combined", "CO_strata_s2b-combined",
                         "CO_superstrata_s1a", "CO_superstrata_s1b", "CO_superstrata_s2a", "CO_superstrata_s2b"),
          model == "R") %>%
   mutate(priors = recode_factor(priors, Uniform="Uniform"),
          type=recode_factor(type, Substrata="Substrata"),
-         family=substr(strata, 1, 3)) %>%
-  #strata=recode_factor(strata, "g1-g2"="g1-g2", "g3-g6"="g3-g6", "g7-g9"="g7-g9", "g10-g12"="g10-g12")) %>%
-  ggplot(aes(x=priors, y=q500, ymin=q025, ymax=q975, color=type)) +
+         family=substr(strata, 1, 3))
+
+x_unif <- which(levels(df_plot$priors) == "Uniform")
+
+ggplot(df_plot, aes(x=priors, y=q500, ymin=q025, ymax=q975, color=type)) +
+  annotate("rect",
+           xmin = x_unif - 0.3, xmax = x_unif + 0.3,
+           ymin = -Inf, ymax = Inf,
+           fill = "yellow", alpha = 0.3) +
   geom_errorbar(width=0.2, position=position_dodge(width=0.3)) +
   geom_point(position=position_dodge(width=0.3)) +
   geom_point(aes(y=q025), position=position_dodge(width=0.3), shape=1) +
   geom_point(aes(y=q975), position=position_dodge(width=0.3), shape=1) +
   labs(x="Model", y="Estimates") +
   facet_grid(family ~ ., scales = "free_y") +
-  theme(legend.position = "top")
+  theme(legend.position = "top") +
+  guides(color = guide_legend(title = NULL))
+
+
 
 # For diagnosing R vs Stan
 summaries_co %>%

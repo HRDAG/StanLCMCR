@@ -84,7 +84,7 @@ estimates_substrata_growing <- estimates_all %>%
 ###############################################
 
 fig1_data <- estimates_co %>%
-  filter(Dataset %in% c("CO_strata_g13-g17", "CO_superstrata_g13-g17"),
+  filter(Dataset %in% c("CO_strata_s1a-combined", "CO_superstrata_s1a"),
          model == "R",
          priors == "Uniform") %>%
   mutate(type=recode_factor(type, Stratified="Stratified"),
@@ -101,7 +101,7 @@ ggplot(fig1_data, aes(x=estimates, linetype=type, color=type, fill=type)) +
     linetype = guide_legend(title = NULL)
   )
 
-ggsave(here("write/output/shrinkage_exists_in_CO.pdf"), height=3, width=4)
+ggsave(here("write/output/shrinkage_exists_in_CO_s1a.pdf"), height=3, width=4)
 
 ###############################################
 # Fig 2a/b. Showing the problem exists in simulations with more strata; and that we fix it
