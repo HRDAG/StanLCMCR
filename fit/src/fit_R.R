@@ -23,7 +23,7 @@ for (i in 1:length(datasets)) {
     
     run_name <- paste("R_unif", dataset_name, sep="_")
 
-    slurm_args <- c("--ntasks=1", "--nodes=1", "--cpus-per-task=1", paste("--output=", here("fit", "logs", paste(run_name, "_R.log", sep="")), sep=""))
+    slurm_args <- c("--ntasks=1", "--nodes=1", "--cpus-per-task=1", "--partition=week", "--time=3-00:00:00", paste("--output=", here("fit", "logs", paste(run_name, "_R.log", sep="")), sep=""))
     rscript_args <- c(here("fit/src/fit_stan_cli.R"), "--model", "R", "--dataset", dataset_name)
 
     if (fit_params$use_slurm) {
@@ -36,7 +36,7 @@ for (i in 1:length(datasets)) {
 
     for (q975 in model_q975s) {
         run_name <- paste("R", q975, dataset_name, sep="_")
-        slurm_args <- c("--ntasks=1", "--nodes=1", "--cpus-per-task=1", paste("--output=", here("fit", "logs", paste(run_name, "_R.log", sep="")), sep=""))
+        slurm_args <- c("--ntasks=1", "--nodes=1", "--cpus-per-task=1", "--partition=week", "--time=3-00:00:00", paste("--output=", here("fit", "logs", paste(run_name, "_R.log", sep="")), sep=""))
 
         rscript_args <- c(here("fit/src/fit_stan_cli.R"), "--model", "R", "--dataset", dataset_name, "--q975", q975)
 
